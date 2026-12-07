@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 — Reading: 세 가지 과제 유형</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="crumbs"><a href="0001-toefl-ibt-2026-format-overview.html">Lesson 1</a> · TOEFL 학습 · Lesson 2</nav>
+
+<div class="eyebrow">Reading · 50문항 · 30분</div>
+<h1>Reading: 세 가지 과제 유형</h1>
+<p class="lede">목표: Reading 섹션의 세 과제(Complete the Words / Read in Daily Life / Read an Academic Passage)가 각각 뭘 요구하는지 구분하고, 과제별로 다른 전략을 쓸 수 있게 된다.</p>
+
+<div class="callout warn">
+  이 레슨의 과제 설명은 여러 토플 준비 사이트의 설명을 종합한 것이고, ETS 원문으로 직접 확인한 건 아니다(ets.org 접속은 열어뒀지만 세션 권한 문제로 직접 fetch는 못 함). 문제 예시는 내가 직접 만든 연습용이지, 실제 기출이 아니다.
+</div>
+
+<h2>1. Complete the Words — 어휘를 문맥으로 추론</h2>
+<p>짧은 학술 단락 안에서 단어 일부가 지워져 있고, 문맥으로 나머지를 채워 넣는 과제다(실제 시험은 타이핑, 여기서는 연습 편의상 객관식). 핵심은 문법이 아니라 <b>문맥상 의미가 통하는 단어</b>를 찾는 것.</p>
+
+<div class="quiz">
+  <div class="q">Q1. "The coral reef ecosystem is highly s _ _ _ _ _ _ _ to even small changes in water temperature." 문맥상 가장 알맞은 단어는?</div>
+  <label><input type="radio" name="r1" value="a"> stationary</label>
+  <label><input type="radio" name="r1" value="b"> sensitive</label>
+  <label><input type="radio" name="r1" value="c"> separate</label>
+  <div class="fb" id="fb-r1"></div>
+</div>
+
+<h2>2. Read in Daily Life — 실생활 텍스트</h2>
+<p>공지문·안내문·이메일 같은 실생활 텍스트를 빠르게 읽고 필요한 정보만 뽑아내는 과제다. 학술적 어휘보다 <b>실용적인 정보(날짜, 조건, 절차)</b>를 정확히 읽는 게 핵심.</p>
+
+<div class="callout">
+  <b>예시 지문 (연습용)</b><br>
+  <i>Notice: The hospital's annual competency renewal is due by January 31. Staff who completed the online module after December 1 are exempt from the in-person session. All others must attend one of the three scheduled sessions.</i>
+</div>
+
+<div class="quiz">
+  <div class="q">Q2. 12월 15일에 온라인 모듈을 완료한 직원은 어떻게 해야 하는가?</div>
+  <label><input type="radio" name="r2" value="a"> 1월 31일까지 대면 세션에 참석해야 한다</label>
+  <label><input type="radio" name="r2" value="b"> 대면 세션 참석이 면제된다</label>
+  <label><input type="radio" name="r2" value="c"> 온라인 모듈을 다시 들어야 한다</label>
+  <div class="fb" id="fb-r2"></div>
+</div>
+
+<h2>3. Read an Academic Passage — 학술 지문</h2>
+<p>기존 TOEFL Reading과 가장 비슷한 과제. 긴 학술 지문을 읽고 주제·세부사항·추론을 묻는다. <b>지문 전체를 외우려 하지 말고</b>, 질문이 나오면 해당 단락으로 돌아가 근거를 찾는 훈련이 중요하다.</p>
+
+<div class="callout">
+  <b>예시 지문 (연습용, 일부)</b><br>
+  <i>Unlike most mammals, cetaceans such as whales and dolphins must consciously control their breathing. This is why they cannot enter deep sleep in the way land mammals do; instead, they rest one hemisphere of the brain at a time, a state known as unihemispheric slow-wave sleep.</i>
+</div>
+
+<div class="quiz">
+  <div class="q">Q3. 위 지문에 따르면 고래·돌고래가 깊은 잠을 못 자는 이유는?</div>
+  <label><input type="radio" name="r3" value="a"> 호흡을 의식적으로 조절해야 하기 때문에</label>
+  <label><input type="radio" name="r3" value="b"> 뇌 크기가 너무 작기 때문에</label>
+  <label><input type="radio" name="r3" value="c"> 수온이 너무 낮기 때문에</label>
+  <div class="fb" id="fb-r3"></div>
+</div>
+
+<div class="callout good" id="quiz-result" style="display:none"></div>
+
+<footer class="ask">
+  헷갈리는 문제가 있으면 바로 물어봐도 된다. 다음 레슨: Listening.
+</footer>
+
+<script>
+const answers = {r1:'b', r2:'b', r3:'a'};
+const correctCount = {n:0};
+const total = Object.keys(answers).length;
+Object.keys(answers).forEach(q => {
+  document.querySelectorAll(`input[name="${q}"]`).forEach(input => {
+    input.addEventListener('change', () => {
+      const fb = document.getElementById('fb-' + q);
+      const isCorrect = input.value === answers[q];
+      fb.textContent = isCorrect ? '맞음.' : '틀림 — 본문을 다시 확인해보자.';
+      fb.className = 'fb show ' + (isCorrect ? 'correct' : 'wrong');
+      if (!input.dataset.scored) { input.dataset.scored = '1'; if (isCorrect) correctCount.n++; }
+      if (document.querySelectorAll('.fb.show').length === total) {
+        const r = document.getElementById('quiz-result');
+        r.style.display = 'block';
+        r.textContent = `${total}문제 중 ${correctCount.n}문제 맞음.`;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

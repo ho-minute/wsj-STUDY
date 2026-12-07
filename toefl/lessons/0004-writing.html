@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 — Writing: 세 가지 과제 유형</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.chunk{display:inline-block; background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:6px 10px; margin:4px; cursor:pointer; font-family:"Inter",sans-serif; font-size:.88rem}
+.chunk.used{opacity:.35; cursor:default}
+.answer-box{min-height:40px; border:1px dashed var(--border); border-radius:8px; padding:10px; margin:10px 0; font-family:"Inter",sans-serif}
+textarea{width:100%; min-height:120px; font-family:"Inter","Noto Sans KR",sans-serif; font-size:.92rem; border:1px solid var(--border); border-radius:8px; padding:10px; background:var(--panel); color:var(--ink)}
+button.btn{font-family:"Inter",sans-serif; font-weight:600; font-size:.85rem; background:var(--accent); color:#fff; border:none; border-radius:6px; padding:8px 14px; cursor:pointer; margin-top:8px}
+</style>
+</head>
+<body>
+<nav class="crumbs"><a href="0001-toefl-ibt-2026-format-overview.html">Lesson 1</a> · <a href="0002-reading.html">Lesson 2</a> · <a href="0003-listening.html">Lesson 3</a> · TOEFL 학습 · Lesson 4</nav>
+
+<div class="eyebrow">Writing · 12문항 · 23분</div>
+<h1>Writing: 세 가지 과제 유형</h1>
+<p class="lede">목표: Build a Sentence(신규)의 감을 잡고, Write an Email과 Write for an Academic Discussion에서 뭘 평가받는지 체크리스트로 자가 점검할 수 있게 된다.</p>
+
+<div class="callout warn">
+  이 레슨도 ETS 원문 미확인(검색 기반)이다. Writing은 실제 채점 기준이 공개돼 있지 않아서, 여기 체크리스트는 일반적인 영작 평가 기준(구조·문법·과제 수행)을 바탕으로 내가 구성한 것이지 ETS 공식 루브릭이 아니다.
+</div>
+
+<h2>1. Build a Sentence — 신규 과제</h2>
+<p>조각난 단어·구를 올바른 순서로 배열해 문법적으로 맞는 문장을 만드는 과제다. 아래 조각을 순서대로 클릭해서 문장을 완성해보자.</p>
+
+<div id="chunks"></div>
+<div class="answer-box" id="answer"></div>
+<button class="btn" id="check-sentence">정답 확인</button>
+<button class="btn" id="reset-sentence" style="background:var(--muted)">초기화</button>
+<div class="fb" id="fb-sentence"></div>
+
+<h2>2. Write an Email</h2>
+<p>주어진 상황에 맞는 이메일을 쓰는 실용적 과제다. 인사말·용건·마무리 구조가 명확해야 하고, 격식 수준(formal/semi-formal)을 상황에 맞춰야 한다.</p>
+
+<div class="callout">
+  <b>프롬프트 (연습용)</b><br>
+  <i>Your supervisor asked you to confirm whether you can cover an extra shift next Saturday. You are not available. Write a short email explaining this and suggesting an alternative.</i>
+</div>
+<textarea id="email-draft" placeholder="여기에 이메일을 영어로 써보세요..."></textarea>
+<button class="btn" id="email-check">체크리스트로 자가 점검</button>
+<div class="callout good" id="email-fb" style="display:none">
+  <b>자가 점검 체크리스트</b>
+  <ul style="margin:8px 0 0 18px; padding:0">
+    <li>인사말(Hi/Dear + 이름)로 시작했는가?</li>
+    <li>왜 불가능한지 이유를 한 문장으로 명확히 밝혔는가?</li>
+    <li>대안(다른 날짜·다른 사람 추천 등)을 제시했는가?</li>
+    <li>격식 있는 마무리(Best, Thank you 등)로 끝냈는가?</li>
+    <li>문장이 전부 완전한 문장인가(주어+동사)?</li>
+  </ul>
+</div>
+
+<h2>3. Write for an Academic Discussion</h2>
+<p>교수의 토론 질문에, 이미 올라온 두 학생의 의견을 보고 자신의 의견을 더해 답하는 과제다(이 과제는 2026년 이전부터 있던 유형이라 비교적 자료가 많다). 핵심은 <b>남의 의견을 그대로 반복하지 않고, 자기만의 이유·예시를 새로 추가</b>하는 것.</p>
+
+<div class="callout">
+  <b>프롬프트 (연습용)</b><br>
+  <i>Professor: "Should hospitals require nurses to work at least one night shift per month, regardless of seniority?"</i><br><br>
+  <i>Classmate A (Jamie): "I think yes — it keeps experienced nurses connected to what night shift is actually like, which affects scheduling decisions."</i><br>
+  <i>Classmate B (Priya): "I disagree. Senior nurses have earned the right to a stable schedule after years of rotating shifts."</i>
+</div>
+<textarea id="disc-draft" placeholder="Jamie와 Priya의 의견에 대해 본인 의견을 영어로 써보세요 (최소 1-2문장 이상의 이유/예시 포함)..."></textarea>
+<button class="btn" id="disc-check">체크리스트로 자가 점검</button>
+<div class="callout good" id="disc-fb" style="display:none">
+  <b>자가 점검 체크리스트</b>
+  <ul style="margin:8px 0 0 18px; padding:0">
+    <li>Jamie 또는 Priya 중 누구의 의견에 동의/반대하는지 명확히 밝혔는가?</li>
+    <li>단순히 "I agree"로 끝내지 않고, 자기만의 이유를 새로 추가했는가?</li>
+    <li>구체적 예시(실제 경험, 가상의 상황 등)를 하나라도 들었는가?</li>
+    <li>최소 3문장 이상 썼는가? (너무 짧으면 과제 수행 미흡으로 감점될 가능성)</li>
+  </ul>
+</div>
+
+<footer class="ask">
+  Writing은 자가 점검만으로는 한계가 있다 — 실제 작문을 캡처해서 에이전트한테 보여주면 문법·구조 피드백을 바로 받을 수 있다. 다음 레슨: Speaking.
+</footer>
+
+<script>
+const SENTENCE = ["Despite","being","late,","she","still","caught","the","train."];
+const shuffled = [...SENTENCE].sort(() => Math.random() - 0.5);
+const chunksEl = document.getElementById('chunks');
+const answerEl = document.getElementById('answer');
+let built = [];
+function render(){
+  chunksEl.innerHTML = '';
+  shuffled.forEach((w, i) => {
+    const span = document.createElement('span');
+    span.className = 'chunk' + (built.includes(i) ? ' used' : '');
+    span.textContent = w;
+    span.onclick = () => { if (!built.includes(i)) { built.push(i); render(); } };
+    chunksEl.appendChild(span);
+  });
+  answerEl.textContent = built.map(i => shuffled[i]).join(' ');
+}
+render();
+document.getElementById('reset-sentence').onclick = () => { built = []; render(); document.getElementById('fb-sentence').className='fb'; };
+document.getElementById('check-sentence').onclick = () => {
+  const attempt = built.map(i => shuffled[i]).join(' ');
+  const fb = document.getElementById('fb-sentence');
+  const correct = attempt === SENTENCE.join(' ');
+  fb.textContent = correct ? '맞음: "' + attempt + '"' : '아직 정답이 아님. 정답 예시: "' + SENTENCE.join(' ') + '"';
+  fb.className = 'fb show ' + (correct ? 'correct' : 'wrong');
+};
+document.getElementById('email-check').onclick = () => { document.getElementById('email-fb').style.display = 'block'; };
+document.getElementById('disc-check').onclick = () => { document.getElementById('disc-fb').style.display = 'block'; };
+</script>
+</body>
+</html>

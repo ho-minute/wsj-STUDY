@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 — Speaking: 두 가지 과제 유형</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.timer{font-family:"Inter",sans-serif; font-size:2rem; font-weight:700; color:var(--accent); text-align:center; margin:10px 0}
+button.btn{font-family:"Inter",sans-serif; font-weight:600; font-size:.85rem; background:var(--accent); color:#fff; border:none; border-radius:6px; padding:8px 14px; cursor:pointer; margin:4px 4px 4px 0}
+button.btn:disabled{opacity:.4; cursor:default}
+.prep{color:var(--faint); font-size:.8rem; text-align:center}
+</style>
+</head>
+<body>
+<nav class="crumbs"><a href="0001-toefl-ibt-2026-format-overview.html">Lesson 1</a> · <a href="0002-reading.html">Lesson 2</a> · <a href="0003-listening.html">Lesson 3</a> · <a href="0004-writing.html">Lesson 4</a> · TOEFL 학습 · Lesson 5</nav>
+
+<div class="eyebrow">Speaking · 11문항 · 8분</div>
+<h1>Speaking: 두 가지 과제 유형</h1>
+<p class="lede">목표: Listen and Repeat에서 요구하는 "정확한 재현"과, Take an Interview에서 요구하는 "즉흥적 답변 구성"의 차이를 몸으로 익힌다.</p>
+
+<div class="callout warn">
+  이 레슨도 ETS 원문 미확인(검색 기반: 문장을 듣고 그대로 따라 말하는 Listen and Repeat 7문항, AI가 항목당 최대 5점 채점 / 사전 녹음된 면접관과의 모의 대화 Take an Interview 4문항, 준비시간 없이 45초씩 답변). 실제 음성 파일은 없으니, 아래 문장은 소리 내어 읽으면서 연습하자.
+</div>
+
+<h2>1. Listen and Repeat — 신규 과제</h2>
+<p>문장을 한 번 듣고, 토씨 하나 틀리지 않게 그대로 따라 말해야 한다. 요지 전달이 아니라 <b>정확한 재현</b>이 핵심 — 억양·속도까지 비슷하게 흉내 내는 연습이 도움된다.</p>
+
+<div class="callout">
+  <b>연습 문장</b> — 소리 내어 두 번 읽고, 안 보고 세 번째로 말해보자.<br>
+  <i>"Even though the clinic was short-staffed that morning, every patient was seen within the scheduled time."</i>
+</div>
+<button class="btn" id="start-repeat">15초 타이머 시작 (안 보고 말하기)</button>
+<div class="timer" id="repeat-timer" style="display:none">15</div>
+
+<h2>2. Take an Interview — 신규 과제</h2>
+<p>사전 녹음된 면접관이 질문을 던지고, <b>준비 시간 없이 45초 안에</b> 답해야 한다. 완벽한 문장보다 <b>끊기지 않고 말을 이어가는 것</b>이 더 중요하다.</p>
+
+<div id="interview-qs"></div>
+
+<footer class="ask">
+  Speaking은 녹음해서 들어보는 게 제일 효과적이다 — 휴대폰으로 녹음하고, 막히는 부분이 있으면 그 문장만 나한테 텍스트로 옮겨서 피드백받아도 된다. 이걸로 네 섹션(Reading·Listening·Writing·Speaking) 레슨이 모두 끝났다.
+</footer>
+
+<script>
+let repeatTime = 15;
+document.getElementById('start-repeat').onclick = (e) => {
+  e.target.disabled = true;
+  const t = document.getElementById('repeat-timer');
+  t.style.display = 'block';
+  repeatTime = 15;
+  t.textContent = repeatTime;
+  const iv = setInterval(() => {
+    repeatTime--;
+    t.textContent = repeatTime > 0 ? repeatTime : '끝';
+    if (repeatTime <= 0) { clearInterval(iv); e.target.disabled = false; }
+  }, 1000);
+};
+
+const questions = [
+  "What is one quality you think makes someone a good coworker?",
+  "Describe a time you had to learn something new quickly. How did you approach it?",
+  "Do you prefer working independently or as part of a team? Why?",
+  "What is a challenge you expect to face in the next few years, and how will you prepare for it?"
+];
+const container = document.getElementById('interview-qs');
+questions.forEach((q, idx) => {
+  const div = document.createElement('div');
+  div.className = 'callout';
+  div.innerHTML = `<b>Q${idx+1}.</b> ${q}<div class="timer" id="iv-timer-${idx}" style="display:none">45</div>
+    <button class="btn" data-idx="${idx}">45초 타이머 시작</button>`;
+  container.appendChild(div);
+});
+container.addEventListener('click', (e) => {
+  if (!e.target.dataset.idx) return;
+  const idx = e.target.dataset.idx;
+  e.target.disabled = true;
+  const t = document.getElementById('iv-timer-' + idx);
+  t.style.display = 'block';
+  let time = 45;
+  t.textContent = time;
+  const iv = setInterval(() => {
+    time--;
+    t.textContent = time > 0 ? time : '끝';
+    if (time <= 0) { clearInterval(iv); e.target.disabled = false; }
+  }, 1000);
+});
+</script>
+</body>
+</html>
